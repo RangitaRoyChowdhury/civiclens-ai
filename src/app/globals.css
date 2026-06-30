@@ -1,0 +1,271 @@
+@import "tailwindcss";
+
+:root {
+  --color-sage-light: #f5f8f4;
+  --color-sage-soft: #a7c58b;
+  --color-sage-forest: #15803d; /* Premium darker green */
+  --color-mist-blue: #d8e7f0;
+  --color-accent-sky: #7db6d6;
+  --color-charcoal: #1f2937;
+  --color-muted-gray: #6b7280;
+  --color-white-trans: rgba(255, 255, 255, 0.82);
+  --color-border-subtle: rgba(21, 128, 61, 0.08);
+
+  --font-family-heading: 'Outfit', sans-serif;
+  --font-family-body: 'Inter', sans-serif;
+}
+
+/* Base resets and defaults */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  /* Toned down green-blue background gradient: higher brightness, lower saturation */
+  background: linear-gradient(
+    135deg,
+    #f4fbf7 0%,
+    #e8f5ee 45%,
+    #f0f7ff 100%
+  );
+  background-attachment: fixed;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-family-body);
+  color: var(--color-charcoal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom premium scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(21, 128, 61, 0.15);
+  border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(21, 128, 61, 0.35);
+}
+
+/* Premium Card (Apple/Linear/Stripe inspired) */
+.premium-card {
+  background-color: var(--color-white-trans);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 20px;
+  box-shadow: 
+    0 4px 20px -2px rgba(21, 128, 61, 0.04), 
+    0 2px 8px -1px rgba(0, 0, 0, 0.02);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.premium-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 
+    0 12px 30px -4px rgba(21, 128, 61, 0.07), 
+    0 4px 12px -2px rgba(0, 0, 0, 0.03);
+  border-color: rgba(21, 128, 61, 0.15);
+}
+
+.premium-card-static {
+  background-color: var(--color-white-trans);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 20px;
+  box-shadow: 0 4px 20px -2px rgba(21, 128, 61, 0.04);
+}
+
+/* Custom premium badge styles */
+.badge-clean {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.badge-clean-sage {
+  background-color: rgba(21, 128, 61, 0.08);
+  color: var(--color-sage-forest);
+  border: 1px solid rgba(21, 128, 61, 0.12);
+}
+
+.badge-clean-blue {
+  background-color: rgba(96, 165, 250, 0.1);
+  color: #2563eb;
+  border: 1px solid rgba(96, 165, 250, 0.15);
+}
+
+.badge-clean-amber {
+  background-color: rgba(245, 158, 11, 0.08);
+  color: #d97706;
+  border: 1px solid rgba(245, 158, 11, 0.15);
+}
+
+.badge-clean-rose {
+  background-color: rgba(244, 63, 94, 0.08);
+  color: #e11d48;
+  border: 1px solid rgba(244, 63, 94, 0.15);
+}
+
+/* Animations */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-signal {
+  0% {
+    box-shadow: 0 0 0 0 rgba(21, 128, 61, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(21, 128, 61, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(21, 128, 61, 0);
+  }
+}
+
+@keyframes scan-glow {
+  0% { top: 0; opacity: 0.3; }
+  50% { opacity: 0.8; }
+  100% { top: 100%; opacity: 0.3; }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.pulse-signal-dot {
+  animation: pulse-signal 2s infinite;
+}
+
+/* Table overrides */
+.clean-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.clean-table th {
+  padding: 14px 16px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-muted-gray);
+  border-bottom: 1px solid rgba(21, 128, 61, 0.08);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.clean-table th:hover {
+  color: var(--color-charcoal);
+}
+
+.clean-table td {
+  padding: 14px 16px;
+  font-size: 13px;
+  border-bottom: 1px solid rgba(21, 128, 61, 0.04);
+  color: var(--color-charcoal);
+}
+
+.clean-table tr {
+  transition: background-color 0.2s;
+}
+
+.clean-table tr:hover {
+  background-color: rgba(21, 128, 61, 0.02);
+}
+
+/* Leaflet maps styling overrides (light theme) */
+.leaflet-container {
+  background-color: #f5f8f4 !important;
+  border: 1px solid rgba(21, 128, 61, 0.08) !important;
+}
+
+.leaflet-popup-content-wrapper {
+  background: white !important;
+  border-radius: 14px !important;
+  border: 1px solid rgba(21, 128, 61, 0.1) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06) !important;
+  color: var(--color-charcoal) !important;
+}
+
+.leaflet-popup-tip {
+  background: white !important;
+  border: 1px solid rgba(21, 128, 61, 0.1) !important;
+}
+
+/* Bounding box overrides (light theme) */
+.cv-bounding-box {
+  position: absolute;
+  border: 2px solid;
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+.cv-bounding-box-label {
+  position: absolute;
+  top: -22px;
+  left: -2px;
+  padding: 2px 6px;
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: 4px;
+  color: white;
+}
+
+/* Floating animation */
+@keyframes gentle-float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-float {
+  animation: gentle-float 4s ease-in-out infinite;
+}
+
+/* Stagger layout elements */
+.stagger-in > * {
+  opacity: 0;
+  animation: fade-in-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.stagger-in > *:nth-child(1) { animation-delay: 0.05s; }
+.stagger-in > *:nth-child(2) { animation-delay: 0.1s; }
+.stagger-in > *:nth-child(3) { animation-delay: 0.15s; }
+.stagger-in > *:nth-child(4) { animation-delay: 0.2s; }
+.stagger-in > *:nth-child(5) { animation-delay: 0.25s; }
+.stagger-in > *:nth-child(6) { animation-delay: 0.3s; }
+.stagger-in > *:nth-child(7) { animation-delay: 0.35s; }
+.stagger-in > *:nth-child(8) { animation-delay: 0.4s; }
