@@ -1,5 +1,4 @@
 
-Readme · MD
 # CivicLens AI
  
 **AI-powered civic issue reporting and prioritization platform for local governments.**
